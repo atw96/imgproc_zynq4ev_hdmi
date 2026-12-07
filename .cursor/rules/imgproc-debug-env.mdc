@@ -1,0 +1,18 @@
+﻿---
+description: JTAG/Vitis/BSP debug env for imgproc_mpsoc — use skill imgproc-zynq-debug and MCP imgproc-zynq-debug before burn/build
+globs:
+alwaysApply: false
+---
+
+# imgproc debug environment
+
+Before JTAG burn or blaming firmware:
+
+1. Read skill `.cursor/skills/imgproc-zynq-debug/SKILL.md` or MCP `get_debug_playbook`
+2. **MCP `ensure_burn_ready`** or **`burn_imgproc`** (mandatory for Agent burns; default **hot** multi-load)
+3. `py -3 vitis_project/preflight_debug.py --fix` must PASS
+4. Prefer **hot burn** (`burn_hot.bat` / `program_jtag.tcl`); cold-boot only if DAP stuck / dow timeout after fpga OK
+
+`burn_hot.bat`, `burn_silent.bat`, and `deploy.bat jtag|program` already run preflight --fix; do not bypass.
+
+Do NOT hand-edit `psu_init.tcl` or break the `program_jtag.tcl` hot path.

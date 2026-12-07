@@ -1,0 +1,10 @@
+﻿{
+  "mcpServers": {
+    "imgproc-zynq-debug": {
+      "command": "py",
+      "args": ["-3", "mcp_server/server.py"],
+      "cwd": "${workspaceFolder}",
+      "env": {}
+    }
+  }
+}

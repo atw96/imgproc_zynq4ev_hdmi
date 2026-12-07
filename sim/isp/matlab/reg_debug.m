@@ -1,0 +1,32 @@
+here = fileparts(mfilename('fullpath'));
+root = fullfile(here, '..', '..', '..');
+pc = fullfile(root, 'pc_viewer');
+out = fullfile(here, 'out');
+fid = fopen(fullfile(pc, 'cal_pre_0.bin'), 'r');
+b = fread(fid, 1920 * 1080 * 4, 'uint8');
+fclose(fid);
+b = reshape(b, 4, 1920, 1080);
+board = zeros(1080, 1920, 3, 'uint8');
+board(:,:,1) = squeeze(b(1, :, :))';
+board(:,:,2) = squeeze(b(2, :, :))';
+board(:,:,3) = squeeze(b(3, :, :))';
+iph = rot90(imread(fullfile(root, 'golden_new_iphone_2101.JPG')), -1);
+ipS = imresize(iph, 2400 / size(iph, 2));
+gB = adapthisteq(im2gray(board));
+gI = adapthisteq(im2gray(ipS));
+ptsB = detectSURFFeatures(gB, 'MetricThreshold', 80, 'NumOctaves', 5);
+ptsI = detectSURFFeatures(gI, 'MetricThreshold', 80, 'NumOctaves', 5);
+[fB, ptsB] = extractFeatures(gB, ptsB);
+[fI, ptsI] = extractFeatures(gI, ptsI);
+pairs = matchFeatures(fI, fB, 'Unique', true, 'MaxRatio', 0.8, 'MatchThreshold', 40);
+fprintf('points I=%d B=%d pairs=%d\n', ptsI.Count, ptsB.Count, size(pairs, 1));
+mI = ptsI.Location(pairs(:, 1), :);
+mB = ptsB.Location(pairs(:, 2), :);
+[tform, inlier] = estimateGeometricTransform2D(mI, mB, 'similarity', ...
+    'MaxDistance', 40, 'Confidence', 99, 'MaxNumTrials', 4000);
+if isprop(tform, 'A'), A = tform.A; else, A = tform.T; end
+fprintf('inliers=%d class=%s scale=%.3f\n', nnz(inlier), class(tform), hypot(A(1, 1), A(2, 1)));
+w = imwarp(ipS, tform, 'OutputView', imref2d(size(board)));
+imwrite(imfuse(board, w, 'blend'), fullfile(out, 'dbg_surf.png'));
+imwrite(w, fullfile(out, 'dbg_surf_w.png'));
+fprintf('REG_DEBUG_DONE\n');
