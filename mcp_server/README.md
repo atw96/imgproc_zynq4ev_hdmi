@@ -9,10 +9,6 @@ cd <repo>
 py -3 -m pip install -r mcp_server/requirements.txt
 ```
 
-## Cursor 配置
-
-项目已含 `.cursor/mcp.json`。在 Cursor：**Settings → MCP** 确认 `imgproc-zynq-debug` 已启用（或重载窗口）。
-
 ## Agent 烧录规范（强制）
 
 1. **`ensure_burn_ready`** 或 **`burn_imgproc`** — 禁止跳过
