@@ -70,17 +70,6 @@ xsct create_vitis_workspace.tcl
 
 PC 地址可以用 `vitis_project/setup_ps_eth_motorcomm.ps1` 配到 Motorcomm 网口。收流看 `pc_viewer/recv_display.py` 和 `tools/README_udp.md`。
 
-## 不在仓库里的内容
-
-以下内容留在本机，没有提交：
-
-- 手机照片、HDMI/UDP 抓帧、MATLAB 输出图和房间掩膜
-- `pc_viewer` 里除 Python 脚本以外的文件
-- Vivado 的 cache、runs、IP 产物和 `.xpr`（里面带有编译机器名和绝对路径）
-- bitstream、XSA、ELF、Vitis platform、日志和报文抓包
-
-`sim/isp/matlab` 里部分脚本会读取仓库根目录下的本地参考照片。这些照片只用于本机标定，不随仓库发布。没有这些文件时，RTL 仿真仍使用 `sim/isp` 里的合成色条激励。
-
 ## 许可
 
 MIT License，见 [LICENSE](LICENSE)。
