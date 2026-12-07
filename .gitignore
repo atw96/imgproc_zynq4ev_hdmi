@@ -86,6 +86,7 @@ vitis_project/pkt*.txt
 vitis_project/.program_jtag.ok
 
 # Python / OS / IDE
+.cursor/
 **/__pycache__/
 *.pyc
 .vs/
